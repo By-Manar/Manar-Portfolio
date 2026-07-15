@@ -39,28 +39,32 @@ const clickableImages = Array.from(
 
 let currentImageIndex = 0;
 
-function openLightbox(index) {
-  currentImageIndex = index;
+function updateLightbox() {
   lightboxImage.src = clickableImages[currentImageIndex].src;
   lightboxImage.alt = clickableImages[currentImageIndex].alt;
+}
+
+function openLightbox(index) {
+  currentImageIndex = index;
+  updateLightbox();
   lightbox.classList.add("active");
+  document.body.classList.add("modal-open");
 }
 
 function closeLightbox() {
   lightbox.classList.remove("active");
+  document.body.classList.remove("modal-open");
 }
 
 function showNextImage() {
   currentImageIndex = (currentImageIndex + 1) % clickableImages.length;
-  lightboxImage.src = clickableImages[currentImageIndex].src;
-  lightboxImage.alt = clickableImages[currentImageIndex].alt;
+  updateLightbox();
 }
 
 function showPrevImage() {
   currentImageIndex =
     (currentImageIndex - 1 + clickableImages.length) % clickableImages.length;
-  lightboxImage.src = clickableImages[currentImageIndex].src;
-  lightboxImage.alt = clickableImages[currentImageIndex].alt;
+  updateLightbox();
 }
 
 clickableImages.forEach((img, index) => {
@@ -77,12 +81,42 @@ lightbox.addEventListener("click", event => {
   }
 });
 
-document.addEventListener("keydown", event => {
-  if (!lightbox.classList.contains("active")) return;
+const videoModal = document.getElementById("videoModal");
+const openVideo = document.getElementById("openVideo");
+const closeVideo = document.getElementById("closeVideo");
+const projectVideo = document.getElementById("projectVideo");
 
-  if (event.key === "Escape") {
-    closeLightbox();
+function openVideoModal() {
+  videoModal.classList.add("active");
+  document.body.classList.add("modal-open");
+}
+
+function closeVideoModal() {
+  videoModal.classList.remove("active");
+  projectVideo.pause();
+  projectVideo.currentTime = 0;
+  document.body.classList.remove("modal-open");
+}
+
+openVideo.addEventListener("click", openVideoModal);
+closeVideo.addEventListener("click", closeVideoModal);
+
+videoModal.addEventListener("click", event => {
+  if (event.target === videoModal) {
+    closeVideoModal();
   }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    if (videoModal.classList.contains("active")) {
+      closeVideoModal();
+    } else if (lightbox.classList.contains("active")) {
+      closeLightbox();
+    }
+  }
+
+  if (!lightbox.classList.contains("active")) return;
 
   if (event.key === "ArrowRight") {
     showNextImage();
