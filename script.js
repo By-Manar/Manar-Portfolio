@@ -11,22 +11,6 @@ document.querySelectorAll(".nav-menu a").forEach(link => {
   });
 });
 
-const welcomeModal = document.getElementById("welcomeModal");
-const closeWelcome = document.getElementById("closeWelcome");
-const acceptWelcome = document.getElementById("acceptWelcome");
-
-if (!localStorage.getItem("portfolioWelcomeSeen")) {
-  welcomeModal.classList.add("active");
-}
-
-function closeWelcomeModal() {
-  welcomeModal.classList.remove("active");
-  localStorage.setItem("portfolioWelcomeSeen", "true");
-}
-
-closeWelcome.addEventListener("click", closeWelcomeModal);
-acceptWelcome.addEventListener("click", closeWelcomeModal);
-
 const lightbox = document.getElementById("imageLightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const lightboxClose = document.getElementById("lightboxClose");
